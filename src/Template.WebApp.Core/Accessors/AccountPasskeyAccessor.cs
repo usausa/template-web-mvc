@@ -6,7 +6,7 @@ public sealed partial class AccountPasskeyAccessor
     [Query]
     public partial ValueTask<List<AccountPasskeyEntity>> QueryByAccountAsync(long accountId);
 
-    [QueryFirst]
+    [QueryFirstOrDefault]
     public partial ValueTask<AccountPasskeyEntity?> QueryByCredentialIdAsync(byte[] credentialId);
 
     [Execute]

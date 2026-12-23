@@ -16,7 +16,7 @@ public sealed partial class DataAccessor
     [Query]
     public partial IAsyncEnumerable<DataEntity> QueryExportEnumerable(string? name, DataSort sort, bool desc, [EnumeratorCancellation] CancellationToken cancellationToken);
 
-    [QueryFirst]
+    [QueryFirstOrDefault]
     public partial ValueTask<DataEntity?> QueryAsync(long id);
 
     [ExecuteScalar]

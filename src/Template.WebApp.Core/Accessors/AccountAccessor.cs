@@ -6,10 +6,10 @@ public sealed partial class AccountAccessor
     [ExecuteScalar]
     public partial ValueTask<int> CountAsync();
 
-    [QueryFirst]
+    [QueryFirstOrDefault]
     public partial ValueTask<AccountEntity?> QueryByIdAsync(long id);
 
-    [QueryFirst]
+    [QueryFirstOrDefault]
     public partial ValueTask<AccountEntity?> QueryByNormalizedNameAsync(string normalizedName);
 
     [ExecuteScalar]
