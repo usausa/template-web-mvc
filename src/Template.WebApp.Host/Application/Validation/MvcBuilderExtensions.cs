@@ -12,7 +12,7 @@ public static class MvcBuilderExtensions
     public static IMvcBuilder AddJapaneseMessages(this IMvcBuilder builder)
     {
         builder.AddDataAnnotationsLocalization(static options => options.DataAnnotationLocalizerProvider = static (_, _) => Localizer);
-        builder.AddDefaultMessageLocalization();
+        builder.AddSmartDefaultMessageLocalization();
         builder.AddJsonOptions(static options => options.AllowInputFormatterExceptionMessages = false);
         builder.ConfigureApiBehaviorOptions(static options => options.InvalidModelStateResponseFactory = CreateInvalidModelStateResponse);
 

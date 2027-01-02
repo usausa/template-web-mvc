@@ -439,7 +439,8 @@ public static class ApplicationExtensions
             })
             .AddJsonOptions(static options => ConfigureJsonSerializerOptions(options.JsonSerializerOptions))
             .AddKanaConvertModelBinder()
-            .AddValidationAttributeAdapters()
+            .AddSmartDataAnnotations()
+            .AddSmartDataAnnotationsJapanese()
             .AddJapaneseMessages();
 
         // Minimal API / OpenAPI

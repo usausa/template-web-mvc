@@ -35,9 +35,9 @@ public sealed class ValidationTests : IClassFixture<AuthDisabledApplicationFacto
         Assert.Equal("20バイト以内で入力してください", name.GetAttribute("data-val-ms932length"));
         Assert.Equal("0", name.GetAttribute("data-val-ms932length-min"));
         Assert.Equal("20", name.GetAttribute("data-val-ms932length-max"));
-        Assert.Equal("全角で入力してください", name.GetAttribute("data-val-charactertype"));
-        Assert.Equal("半角英大文字と数字で入力してください", code.GetAttribute("data-val-charactertype"));
-        Assert.Equal("[A-Z0-9]*", code.GetAttribute("data-val-charactertype-pattern"));
+        Assert.Equal("全角で入力してください", name.GetAttribute("data-val-fullwidth"));
+        Assert.Equal("半角英大文字と数字で入力してください", code.GetAttribute("data-val-regex"));
+        Assert.Equal("[A-Z0-9]*", code.GetAttribute("data-val-regex-pattern"));
         Assert.Equal("メールアドレスの形式で入力してください", mail.GetAttribute("data-val-email"));
     }
 

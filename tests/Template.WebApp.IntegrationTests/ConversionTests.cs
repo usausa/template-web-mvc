@@ -47,10 +47,10 @@ public sealed class ConversionTests : IClassFixture<AuthDisabledApplicationFacto
         Assert.Equal("Wide", GetAttribute(document, "BrowserName", "data-kana-convert"));
         Assert.Equal("HankanaToKatakana, HiraganaToKatakana", GetAttribute(document, "BrowserKana", "data-kana-convert"));
         Assert.Equal("RomanToNarrow, NumericToNarrow", GetAttribute(document, "BrowserCode", "data-kana-convert"));
-        Assert.NotNull(GetAttribute(document, "BrowserName", "data-val-charactertype"));
+        Assert.NotNull(GetAttribute(document, "BrowserName", "data-val-fullwidth"));
         Assert.NotNull(GetAttribute(document, "BrowserName", "data-val-ms932length"));
-        Assert.NotNull(GetAttribute(document, "BrowserKana", "data-val-charactertype"));
-        Assert.NotNull(GetAttribute(document, "BrowserCode", "data-val-charactertype"));
+        Assert.NotNull(GetAttribute(document, "BrowserKana", "data-val-regex"));
+        Assert.NotNull(GetAttribute(document, "BrowserCode", "data-val-regex"));
     }
 
     [Fact]

@@ -30,14 +30,6 @@ public static class Messages
 
     public const string UpperAlphanumeric = "半角英大文字と数字で入力してください";
 
-    public const string UpperAlphanumericHyphen = "半角英大文字と数字と-で入力してください";
-
-    public const string Alphanumeric = "半角英数字で入力してください";
-
-    public const string AlphanumericHyphen = "半角英数字と-で入力してください";
-
-    public const string Numeric = "半角数字で入力してください";
-
     public const string NumericHyphen = "半角数字と-で入力してください";
 
     public const string Katakana = "全角カタカナで入力してください";

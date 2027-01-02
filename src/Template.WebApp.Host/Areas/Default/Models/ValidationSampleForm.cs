@@ -9,10 +9,10 @@ public sealed class ValidationSampleForm
     [FullWidth]
     public string? Name { get; set; }
 
-    [UpperAlphanumeric]
+    [RegularExpression("[A-Z0-9]*", ErrorMessage = Messages.UpperAlphanumeric)]
     public string? Code { get; set; }
 
-    [NumericHyphen]
+    [RegularExpression("[0-9-]*", ErrorMessage = Messages.NumericHyphen)]
     public string? Phone { get; set; }
 
     [EmailAddress]
