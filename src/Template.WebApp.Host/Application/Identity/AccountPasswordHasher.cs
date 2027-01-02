@@ -4,7 +4,6 @@ using Microsoft.AspNetCore.Identity;
 
 using Template.WebApp.Infrastructure.Security;
 
-// Identityのハッシャーを既存のIPasswordProviderへ委譲する。ハッシュ形式(byte[])はBase64で往復させ、既存データと互換を保つ
 public sealed class AccountPasswordHasher : IPasswordHasher<AccountEntity>
 {
     private readonly IPasswordProvider passwordProvider;

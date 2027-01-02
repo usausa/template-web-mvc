@@ -10,11 +10,9 @@ using Microsoft.AspNetCore.Identity;
 using Template.WebApp.Host.Application.Identity;
 using Template.WebApp.Host.Areas.Default.Models;
 
-// ログイン(パスワード / パスキー)・登録・パスキー管理。認証の流れはIdentity CoreのSignInManagerに任せる
 #pragma warning disable CA1054
 public sealed class AccountController : BaseDefaultController
 {
-    // 1アカウントが持てるパスキーの上限
     private const int MaxPasskeyCount = 5;
 
     private readonly SignInManager<AccountEntity> signInManager;
@@ -52,7 +50,7 @@ public sealed class AccountController : BaseDefaultController
         SignInResult result;
         if (!String.IsNullOrEmpty(form.Passkey?.CredentialJson))
         {
-            // パスキー。ブラウザーが組み立てた資格情報をIdentityが検証する
+            // Passkey
             result = await signInManager.PasskeySignInAsync(form.Passkey.CredentialJson);
         }
         else if (!String.IsNullOrEmpty(form.Passkey?.Error))
@@ -72,7 +70,7 @@ public sealed class AccountController : BaseDefaultController
                 return View(form);
             }
 
-            // 失敗をロックアウトに数える。回数と期間はIdentityOptions.Lockoutで調整する
+            // Password
             result = await signInManager.PasswordSignInAsync(form.Name, form.Password!, form.RememberMe, lockoutOnFailure: true);
         }
 
@@ -117,7 +115,6 @@ public sealed class AccountController : BaseDefaultController
             return View(form);
         }
 
-        // ロール・スタンプ・作成日時はAccountStore.CreateAsyncとUserManagerが補う
         var user = new AccountEntity { Name = form.Name };
         var result = await userManager.CreateAsync(user, form.Password);
         if (!result.Succeeded)
@@ -181,7 +178,7 @@ public sealed class AccountController : BaseDefaultController
             return RedirectToAction(nameof(Passkeys));
         }
 
-        // 登録時の検証(attestation)はIdentityが行う
+        // Attestation
         var attestation = await signInManager.PerformPasskeyAttestationAsync(input.CredentialJson);
         if (!attestation.Succeeded)
         {
@@ -196,7 +193,7 @@ public sealed class AccountController : BaseDefaultController
             return RedirectToAction(nameof(Passkeys));
         }
 
-        // 続けて名前の入力を促す
+        // Input name
         return RedirectToAction(nameof(RenamePasskey), new { id = Base64Url.EncodeToString(attestation.Passkey.CredentialId) });
     }
 

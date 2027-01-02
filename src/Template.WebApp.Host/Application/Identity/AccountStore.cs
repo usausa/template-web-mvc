@@ -6,9 +6,6 @@ using Microsoft.AspNetCore.Identity;
 
 using Template.WebApp.Accessors;
 
-// Identity Coreの利用者ストア。EF Coreを使わず、Smart.Data.Accessorで永続化する。
-// UserManagerはSetXxxAsyncでエンティティを書き換えたあとUpdateAsyncで保存する規約のため、
-// SetXxxAsyncはメモリ上の変更のみ、Create / Update / DeleteでDBへ反映する
 public sealed class AccountStore :
     IUserPasswordStore<AccountEntity>,
     IUserSecurityStampStore<AccountEntity>,
@@ -66,7 +63,6 @@ public sealed class AccountStore :
     {
         cancellationToken.ThrowIfCancellationRequested();
 
-        // 登録経路ではロールを持たないため、既定を一般利用者にする
         if (String.IsNullOrEmpty(user.Role))
         {
             user.Role = Roles.User;
@@ -113,7 +109,7 @@ public sealed class AccountStore :
     }
 
     //--------------------------------------------------------------------------------
-    // IUserPasswordStore(ハッシュはAccountPasswordHasherが生成するBase64文字列)
+    // IUserPasswordStore
     //--------------------------------------------------------------------------------
 
     public Task SetPasswordHashAsync(AccountEntity user, string? passwordHash, CancellationToken cancellationToken)
@@ -176,7 +172,7 @@ public sealed class AccountStore :
         Task.CompletedTask;
 
     //--------------------------------------------------------------------------------
-    // IUserPasskeyStore(パスキーは即時に永続化する。UserManagerは続けてUpdateAsyncも呼ぶ)
+    // IUserPasskeyStore
     //--------------------------------------------------------------------------------
 
     public async Task AddOrUpdatePasskeyAsync(AccountEntity user, UserPasskeyInfo passkey, CancellationToken cancellationToken)
@@ -224,7 +220,6 @@ public sealed class AccountStore :
         return data.ToPasskeyInfo(entity.CredentialId);
     }
 
-    // 公開鍵などの詳細をJSONで保持するための転送用。UserPasskeyInfoの項目と対応する
     private sealed class PasskeyData
     {
         public byte[] PublicKey { get; set; } = default!;

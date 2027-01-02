@@ -29,6 +29,7 @@ public sealed class ValidationTests : IClassFixture<AuthDisabledApplicationFacto
         var document = await GetAsync(client);
         var name = document.QuerySelector("input#Name")!;
         var code = document.QuerySelector("input#Code")!;
+        var phone = document.QuerySelector("input#Phone")!;
         var mail = document.QuerySelector("input#Mail")!;
 
         // Assert
@@ -38,7 +39,22 @@ public sealed class ValidationTests : IClassFixture<AuthDisabledApplicationFacto
         Assert.Equal("全角で入力してください", name.GetAttribute("data-val-fullwidth"));
         Assert.Equal("半角英大文字と数字で入力してください", code.GetAttribute("data-val-regex"));
         Assert.Equal("[A-Z0-9]*", code.GetAttribute("data-val-regex-pattern"));
+        Assert.Equal("半角数字と-で入力してください", phone.GetAttribute("data-val-regex"));
         Assert.Equal("メールアドレスの形式で入力してください", mail.GetAttribute("data-val-email"));
+    }
+
+    [Fact]
+    public async Task RegisterPageRendersClientRules()
+    {
+        // Arrange
+        var client = factory.CreateClient();
+
+        // Act
+        var document = await new HtmlParser().ParseDocumentAsync(await client.GetStringAsync(new Uri("/account/register", UriKind.Relative), TestContext.Current.CancellationToken), TestContext.Current.CancellationToken);
+        var confirmPassword = document.QuerySelector("input#ConfirmPassword")!;
+
+        // Assert
+        Assert.Equal("パスワードが一致しません", confirmPassword.GetAttribute("data-val-equalto"));
     }
 
     [Fact]

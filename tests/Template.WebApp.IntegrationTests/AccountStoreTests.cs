@@ -8,7 +8,6 @@ using Microsoft.Extensions.DependencyInjection;
 using Template.WebApp.Host.Application;
 using Template.WebApp.Models.Entity;
 
-// EF Coreを使わない利用者ストア(AccountStore)をUserManager経由で検証する
 public sealed class AccountStoreTests : IClassFixture<TestApplicationFactory>
 {
     private readonly TestApplicationFactory factory;
@@ -26,7 +25,7 @@ public sealed class AccountStoreTests : IClassFixture<TestApplicationFactory>
         var userManager = scope.ServiceProvider.GetRequiredService<UserManager<AccountEntity>>();
         var name = $"user-{Guid.NewGuid():N}";
 
-        // Act (作成: ロール・正規化名・スタンプはストアとUserManagerが補う)
+        // Act (Create)
         var user = new AccountEntity { Name = name };
         var created = await userManager.CreateAsync(user, "pass");
 
@@ -37,7 +36,7 @@ public sealed class AccountStoreTests : IClassFixture<TestApplicationFactory>
         Assert.Equal(name.ToUpperInvariant(), user.NormalizedName);
         Assert.False(String.IsNullOrEmpty(user.SecurityStamp));
 
-        // Act (検索は大文字小文字を区別しない)
+        // Act (Search)
         var found = await userManager.FindByNameAsync(name.ToUpperInvariant());
 
         // Assert
@@ -46,7 +45,7 @@ public sealed class AccountStoreTests : IClassFixture<TestApplicationFactory>
         Assert.True(await userManager.CheckPasswordAsync(found, "pass"));
         Assert.False(await userManager.CheckPasswordAsync(found, "wrong"));
 
-        // Act (更新: パスワード変更はスタンプも更新する)
+        // Act (Update)
         var changed = await userManager.ChangePasswordAsync(found, "pass", "newpass");
         var reloaded = await userManager.FindByIdAsync(user.Id.ToString(CultureInfo.InvariantCulture));
 
@@ -56,7 +55,7 @@ public sealed class AccountStoreTests : IClassFixture<TestApplicationFactory>
         Assert.True(await userManager.CheckPasswordAsync(reloaded, "newpass"));
         Assert.NotEqual(user.SecurityStamp, reloaded.SecurityStamp);
 
-        // Act (削除)
+        // Act (Delete)
         var deleted = await userManager.DeleteAsync(reloaded);
 
         // Assert
@@ -73,7 +72,7 @@ public sealed class AccountStoreTests : IClassFixture<TestApplicationFactory>
         var name = $"user-{Guid.NewGuid():N}";
         await userManager.CreateAsync(new AccountEntity { Name = name }, "pass");
 
-        // Act (大文字小文字違いも重複とみなす)
+        // Act (Duplicate)
         var result = await userManager.CreateAsync(new AccountEntity { Name = name.ToUpperInvariant() }, "pass");
 
         // Assert
@@ -99,7 +98,7 @@ public sealed class AccountStoreTests : IClassFixture<TestApplicationFactory>
         Assert.Equal(1, await userManager.GetAccessFailedCountAsync(reloaded));
         Assert.False(await userManager.IsLockedOutAsync(reloaded));
 
-        // Act (リセット)
+        // Act (Reset)
         await userManager.ResetAccessFailedCountAsync(reloaded);
         reloaded = await userManager.FindByIdAsync(user.Id.ToString(CultureInfo.InvariantCulture));
 
@@ -133,7 +132,7 @@ public sealed class AccountStoreTests : IClassFixture<TestApplicationFactory>
             Name = "Test"
         };
 
-        // Act (追加)
+        // Act (Add)
         var added = await userManager.AddOrUpdatePasskeyAsync(user, passkey);
         var stored = Assert.Single(await userManager.GetPasskeysAsync(user));
         var owner = await userManager.FindByPasskeyIdAsync(credentialId);
@@ -150,7 +149,7 @@ public sealed class AccountStoreTests : IClassFixture<TestApplicationFactory>
         Assert.NotNull(owner);
         Assert.Equal(user.Id, owner.Id);
 
-        // Act (更新: 同じ資格情報IDは上書きされ、重複しない)
+        // Act (Update)
         stored.Name = "Renamed";
         await userManager.AddOrUpdatePasskeyAsync(user, stored);
         var renamed = Assert.Single(await userManager.GetPasskeysAsync(user));
@@ -158,7 +157,7 @@ public sealed class AccountStoreTests : IClassFixture<TestApplicationFactory>
         // Assert
         Assert.Equal("Renamed", renamed.Name);
 
-        // Act (削除)
+        // Act (Delete)
         await userManager.RemovePasskeyAsync(user, credentialId);
 
         // Assert

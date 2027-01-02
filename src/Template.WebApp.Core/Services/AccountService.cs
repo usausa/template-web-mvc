@@ -3,7 +3,6 @@ namespace Template.WebApp.Services;
 using Template.WebApp.Accessors;
 using Template.WebApp.Infrastructure.Security;
 
-// テーブル作成と初期アカウントの投入。認証そのものはIdentity Core(SignInManager)が担う
 public sealed class AccountService
 {
     private readonly AccountAccessor accountAccessor;
@@ -22,7 +21,6 @@ public sealed class AccountService
         this.contextProvider = contextProvider;
     }
 
-    // Seed initial account
     public async ValueTask InitializeAsync(InitialAccountOption option, string role)
     {
         var count = await accountAccessor.CountAsync();

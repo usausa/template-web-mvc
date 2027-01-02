@@ -264,8 +264,7 @@ public static class ApplicationExtensions
         var setting = builder.Configuration.GetSection("Auth").Get<AuthSetting>()!;
         var isDevelopment = builder.Environment.IsDevelopment();
 
-        // Identity Core + 自前ストア(Smart.Data.Accessor)。EF Coreは使わない。
-        // 認証の流れ(Cookie / パスキー / ロックアウト)はIdentityに任せ、利用者の保存だけをAccountStoreで行う
+        // Identity
         builder.Services
             .AddAuthentication(static options =>
             {
@@ -278,7 +277,7 @@ public static class ApplicationExtensions
             .AddIdentityCore<AccountEntity>(static options =>
             {
                 options.SignIn.RequireConfirmedAccount = false;
-                // 開発用初期パスワード(admin)を許容する緩和設定。運用時はポリシーに合わせて強化する
+                // Relaxed for development
                 options.Password.RequiredLength = 4;
                 options.Password.RequireDigit = false;
                 options.Password.RequireLowercase = false;
@@ -290,7 +289,7 @@ public static class ApplicationExtensions
             .AddSignInManager()
             .AddDefaultTokenProviders();
 
-        // ハッシュは既存のIPasswordProviderへ委譲する(AddIdentityCoreの既定登録を上書き)
+        // Password hasher
         builder.Services.AddScoped<IPasswordHasher<AccountEntity>, AccountPasswordHasher>();
 
         builder.Services.ConfigureApplicationCookie(options =>
@@ -335,7 +334,7 @@ public static class ApplicationExtensions
                 };
             });
 
-        // 認可。Auth:Enabled=false(既定)のときは[Authorize]を匿名でも通し、認証なしで使える状態にする
+        // Authorization
         builder.Services.AddAuthorization(options =>
         {
             if (setting.Enabled)
@@ -709,7 +708,7 @@ public static class ApplicationExtensions
         // MVC
         app.MapControllers();
 
-        // パスキー(WebAuthnオプション発行)
+        // Passkey
         app.MapPasskeyEndpoints();
 
         // Health
@@ -757,7 +756,6 @@ public static class ApplicationExtensions
     // Profiler
     //--------------------------------------------------------------------------------
 
-    // SQLトレースをログ/テレメトリそれぞれの設定で有効化する
     private static IProfileListener? CreateProfileListener(IServiceProvider provider, ProfilerSetting setting)
     {
         var listeners = new List<IProfileListener>();

@@ -7,7 +7,6 @@ public class TestApplicationFactory : WebApplicationFactory<Program>
 {
     private readonly string databaseFile = $"test-{Guid.NewGuid():N}.db";
 
-    // 既存のテストは認証が効いている状態を前提にする。既定(appsettings)はオフのため明示する
     protected virtual bool AuthEnabled => true;
 
     public Task<HttpClient> CreateAuthenticatedClientAsync() =>

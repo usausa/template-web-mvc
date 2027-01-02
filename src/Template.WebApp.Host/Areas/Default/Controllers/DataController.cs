@@ -141,7 +141,6 @@ public sealed partial class DataController : BaseDefaultController
     [HttpGet]
     public IActionResult Export([FromQuery] DataListCondition c)
     {
-        // 検索条件・ソートを引き継いでストリーミング出力
         return new PushStreamResult("text/csv", "data.csv", async stream =>
         {
             var cancellationToken = HttpContext.RequestAborted;
@@ -157,7 +156,6 @@ public sealed partial class DataController : BaseDefaultController
     [HttpGet]
     public async ValueTask<IActionResult> Invoice([FromServices] InvoiceReportBuilder reportBuilder, CancellationToken cancellationToken)
     {
-        // 帳票生成前にデータ有無を判定(空PDFを作らない)
         var entities = await DataService.QueryAllAsync(cancellationToken);
         if (entities.Count == 0)
         {

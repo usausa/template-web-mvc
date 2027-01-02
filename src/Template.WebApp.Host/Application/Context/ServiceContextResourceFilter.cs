@@ -2,7 +2,6 @@ namespace Template.WebApp.Host.Application.Context;
 
 using Microsoft.AspNetCore.Mvc.Filters;
 
-// MVC の境界。リソースフィルターはモデルバインドやアクションより外側で動く
 public sealed class ServiceContextResourceFilter : IAsyncResourceFilter
 {
     private readonly ApplicationServiceContextProvider provider;

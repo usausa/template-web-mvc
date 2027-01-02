@@ -25,7 +25,6 @@ public sealed class DirtyTagHelper : TagHelper
 
     public override void Process(TagHelperContext context, TagHelperOutput output)
     {
-        // POST再描画(検証エラー等)は入力済みとして扱う
         var value = Dirty || (DirtyPost && ViewContext.IsPost());
         output.Attributes.Add("data-dirty", value ? "true" : "false");
     }

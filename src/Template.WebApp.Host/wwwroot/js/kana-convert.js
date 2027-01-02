@@ -1,4 +1,4 @@
-// Kana convert (data-kana-convert の変換を、欄を離れた時と送る時にかける)
+// Kana convert
 $(function () {
     const wide = ["RomanToWide", "NumericToWide", "AsciiToWide", "SpaceToWide", "HankanaToKatakana"];
 

@@ -12,7 +12,6 @@ public sealed class ErrorController : BaseDefaultController
     [HttpGet("~/error/{statusCode:int}")]
     [HttpPost("~/error/{statusCode:int}")]
 #pragma warning disable CA5391
-    // 表示専用のエラーページ。ReExecuteは元リクエストのメソッドを維持するためPOSTも受けるが、偽造防止トークン検証は不要
     public IActionResult Index()
     {
         return View(new ErrorViewModel

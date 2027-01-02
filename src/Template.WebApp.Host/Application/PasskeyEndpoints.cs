@@ -3,7 +3,6 @@ namespace Template.WebApp.Host.Application;
 using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Identity;
 
-// パスキー操作(passkey-submit.js)が使うWebAuthnオプション発行エンドポイント
 public static class PasskeyEndpoints
 {
     //--------------------------------------------------------------------------------
@@ -31,7 +30,6 @@ public static class PasskeyEndpoints
     // Handler
     //--------------------------------------------------------------------------------
 
-    // パスキー登録用オプション(WebAuthn creation options)を発行する
     [RequireAntiforgeryToken]
     private static async ValueTask<IResult> HandleCreationOptionsAsync(
         HttpContext context,
@@ -59,7 +57,6 @@ public static class PasskeyEndpoints
         return TypedResults.Content(optionsJson, contentType: "application/json");
     }
 
-    // パスキーログイン用オプション(WebAuthn request options)を発行する
     [RequireAntiforgeryToken]
     private static async ValueTask<IResult> HandleRequestOptionsAsync(
         HttpContext context,

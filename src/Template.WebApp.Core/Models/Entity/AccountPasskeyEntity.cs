@@ -1,6 +1,5 @@
 namespace Template.WebApp.Models.Entity;
 
-// パスキー1件。公開鍵などの詳細はIdentity側の型をJSONにして保持する(EF Coreの既定実装と同じ方式)
 public sealed class AccountPasskeyEntity
 {
 #pragma warning disable CA1819

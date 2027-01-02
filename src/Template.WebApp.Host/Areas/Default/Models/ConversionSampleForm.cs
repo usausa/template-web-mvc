@@ -16,7 +16,7 @@ public sealed class ConversionSampleForm
     public string? ServerKana { get; set; }
 
     [KanaConvert(KanaOption.RomanToNarrow | KanaOption.NumericToNarrow)]
-    [RegularExpression("[A-Z0-9]*", ErrorMessage = Messages.UpperAlphanumeric)]
+    [RegularExpression("[A-Z0-9]*", ErrorMessage = "UpperAlphanumeric_Error")]
     public string? ServerCode { get; set; }
 
     [KanaConvert(KanaOption.Wide, ClientValidation = true)]
@@ -29,6 +29,6 @@ public sealed class ConversionSampleForm
     public string? BrowserKana { get; set; }
 
     [KanaConvert(KanaOption.RomanToNarrow | KanaOption.NumericToNarrow, ClientValidation = true)]
-    [RegularExpression("[A-Z0-9]*", ErrorMessage = Messages.UpperAlphanumeric)]
+    [RegularExpression("[A-Z0-9]*", ErrorMessage = "UpperAlphanumeric_Error")]
     public string? BrowserCode { get; set; }
 }

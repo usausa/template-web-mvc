@@ -20,7 +20,6 @@ public sealed class GlobalExceptionHandler : IExceptionHandler
 
     public ValueTask<bool> TryHandleAsync(HttpContext httpContext, Exception exception, CancellationToken cancellationToken)
     {
-        // 画面は ExceptionHandlerMiddleware の再実行(/error)に任せる(ログもミドルウェアが出す)
         if (!httpContext.Request.Path.StartsWithSegments("/api", StringComparison.OrdinalIgnoreCase))
         {
             return ValueTask.FromResult(false);

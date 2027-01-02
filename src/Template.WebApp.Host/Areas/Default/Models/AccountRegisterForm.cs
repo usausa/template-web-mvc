@@ -13,6 +13,6 @@ public sealed class AccountRegisterForm
     public string Password { get; set; } = default!;
 
     [Required]
-    [Compare(nameof(Password), ErrorMessage = Messages.PasswordMismatch)]
+    [Compare(nameof(Password), ErrorMessage = "PasswordMismatch_Error")]
     public string ConfirmPassword { get; set; } = default!;
 }

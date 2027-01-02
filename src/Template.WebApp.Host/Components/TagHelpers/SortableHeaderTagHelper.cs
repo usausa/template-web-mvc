@@ -25,7 +25,6 @@ public sealed class SortableHeaderTagHelper : TagHelper
         var currentDesc = String.Equals(ViewContext.GetQueryString("Desc"), "true", StringComparison.OrdinalIgnoreCase);
         var active = String.Equals(currentSort, SortFor, StringComparison.OrdinalIgnoreCase);
 
-        // アクティブ列の再クリックで昇順/降順を反転。列変更時はページを先頭に戻す
         var query = ViewContext.ReplaceQuery(new Dictionary<string, StringValues>
         {
             ["Sort"] = SortFor,

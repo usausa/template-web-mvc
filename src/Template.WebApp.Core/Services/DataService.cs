@@ -26,7 +26,6 @@ public sealed class DataService
     public ValueTask<int> CountAsync(string? name, CancellationToken cancellationToken = default) =>
         dataAccessor.CountAsync(dialect.Match(name), cancellationToken);
 
-    // API向け。ページ番号と件数で扱い、総件数と合わせて返す
     public async ValueTask<PagedResult<DataEntity>> QueryPageAsync(string? name, DataSort sort, bool desc, int page, int size, CancellationToken cancellationToken = default)
     {
         var pattern = dialect.Match(name);
@@ -40,7 +39,6 @@ public sealed class DataService
         return new PagedResult<DataEntity>(total, page, size, items);
     }
 
-    // MVC画面向け。ページャー表示に必要な情報をPagedで返す
     public async ValueTask<Paged<DataEntity>> QueryPagedAsync(string? name, DataSort sort, bool desc, Pageable pageable, CancellationToken cancellationToken = default)
     {
         var pattern = dialect.Match(name);

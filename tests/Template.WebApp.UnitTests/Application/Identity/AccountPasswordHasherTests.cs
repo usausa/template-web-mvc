@@ -41,7 +41,7 @@ public sealed class AccountPasswordHasherTests
     [Fact]
     public void VerifyHashedPasswordAcceptsProviderHash()
     {
-        // Arrange (IPasswordProviderが直接生成した既存データ形式と互換であること)
+        // Arrange
         var provider = new DefaultPasswordProvider(new DefaultPasswordProviderOptions());
         var hasher = new AccountPasswordHasher(provider);
         var hash = Convert.ToBase64String(provider.Generate("password"));

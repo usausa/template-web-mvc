@@ -43,7 +43,6 @@ public sealed class DataGetResponse
     public DateTime CreatedAt { get; set; }
 }
 
-// MVCのモデル検証はrecordのプロパティ側属性を無視(例外)するため、クラスのプロパティに検証属性を付ける
 public sealed class DataCreateRequest
 {
     [Required]

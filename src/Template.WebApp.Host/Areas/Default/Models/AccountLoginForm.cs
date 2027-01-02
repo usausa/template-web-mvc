@@ -9,11 +9,9 @@ public sealed class AccountLoginForm
     [Required]
     public string Name { get; set; } = default!;
 
-    // パスキーでのログイン時は空で送られる
     public string? Password { get; set; }
 
     public bool RememberMe { get; set; }
 
-    // passkey-submit.jsが組み立てる。値があればパスキーでのログインとして扱う
     public PasskeyInputModel? Passkey { get; set; }
 }

@@ -1,4 +1,4 @@
-// Dirty behavior (未保存離脱警告)
+// Dirty behavior
 $(function () {
     $(document).on("change", "form.dirty-behavior :input", function () {
         $(this).closest(".dirty-behavior").data("dirty", true);
@@ -25,7 +25,7 @@ $(function () {
     });
 });
 
-// Confirm behavior (送信前の確認。メッセージは data-confirm)
+// Confirm behavior
 $(function () {
     $(document).on("submit", "form[data-confirm]", function () {
         return confirm($(this).data("confirm"));
